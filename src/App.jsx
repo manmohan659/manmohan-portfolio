@@ -2,7 +2,9 @@ import {
   links,
   samosaChaat,
   nativeSpecZ,
-  lennySteps,
+  currentRole,
+  year,
+  introduction,
   pastRoles,
   education,
   paper,
@@ -15,7 +17,7 @@ const Arrow = () => (
 );
 
 const Header = () => (
-  <header className="wrap header">
+  <header className="wrap header" id="top">
     <a className="wordmark" href="#top">
       manmohan<span className="amber">.</span>
     </a>
@@ -32,16 +34,13 @@ const Hero = () => (
   <section className="hero">
     <div className="hero-text">
       <div className="stack-lg">
-        <p className="eyebrow violet">San Francisco · AI researcher, full-stack engineer</p>
+        <p className="eyebrow violet">San Diego · AI researcher &amp; engineer</p>
         <h1 className="display hero-title">
-          By day I build agents. After hours I train{' '}
+          <span>By day I build agents.</span>{' '}
+          <span>After hours I train</span>{' '}
           <span className="violet">models from scratch.</span>
         </h1>
-        <p className="lede">
-          I&apos;m Manmohan Sharma. At Lender Toolkit I build Lenny, the agent that gets a mortgage
-          file ready to close. The rest of the time goes to a 1.38B parameter chat model, a
-          foundation model for galaxy spectra and a drug discovery system.
-        </p>
+        <p className="lede">{introduction}</p>
       </div>
       <div className="actions">
         <a className="btn btn-amber" href={links.chat}>
@@ -53,13 +52,15 @@ const Hero = () => (
     <figure className="portrait">
       <img
         src="/images/portrait.jpg"
+        srcSet="/images/profile.webp 480w, /images/portrait.jpg 800w"
+        sizes="(max-width: 760px) calc(100vw - 40px), 420px"
         width="800"
         height="800"
         alt="Manmohan Sharma sitting at a table under purple neon light, wearing a knit beanie"
       />
       <figcaption className="mono">
-        <span>Engineer at Lender Toolkit</span>
-        <span>MS in AI, USF</span>
+        <span>Lender Toolkit</span>
+        <span>MSCS · USF</span>
       </figcaption>
     </figure>
   </section>
@@ -84,17 +85,16 @@ const Models = () => (
   <section id="models" className="section">
     <div className="section-head">
       <h2 className="display section-title">Things I trained</h2>
-      <a className="link muted" href={links.huggingFace}>Everything on Hugging Face</a>
+      <a className="link muted" href={links.huggingFace}>Hugging Face ↗</a>
     </div>
 
     <article className="card card-split">
       <div className="card-main stack-md">
-        <p className="eyebrow amber">Language model · live</p>
+        <p className="eyebrow amber">Language model</p>
         <h3 className="display title-xl">samosaChaat</h3>
         <p className="body-lg">
-          A conversational model trained from scratch on 8× H100 GPUs. It searches the web, uses a
-          calculator, can think out loud before answering, and knows a lot about Indian street
-          food.
+          I trained a language model from scratch on 5.8 billion tokens, then taught it
+          to use tools. Ask it a question and it can search the web or reach for a calculator.
         </p>
         <div className="actions actions-center">
           <a className="btn btn-light" href={links.chat}>Start chatting</a>
@@ -105,8 +105,8 @@ const Models = () => (
       <dl className="stats">
         {samosaChaat.stats.map((stat) => (
           <div className="tile" key={stat.label}>
-            <dd className="display stat-value">{stat.value}</dd>
             <dt>{stat.label}</dt>
+            <dd className="display stat-value">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -118,13 +118,16 @@ const Models = () => (
           <p className="eyebrow violet">Astrophysics · foundation model</p>
           <h3 className="display title-lg">NativeSpecZ</h3>
           <p className="body-lg">
-            Give it the spectrum of a galaxy and it tells you how far away the galaxy is, or fills
-            in the parts of the spectrum that are missing. Trained from scratch on 97,332 DESI
-            spectra, in a 76M and a 296M parameter version.
+            What can a model learn from starlight? I trained two transformers on 97,000
+            galaxy spectra from DESI to estimate redshift and reconstruct missing parts of a spectrum.
           </p>
         </div>
         <Spectrum />
       </div>
+      <p className="body-lg comparison">
+        Then I tested the smaller model on data from other telescopes. It beat AION-base
+        on VIPERS, but the advantage reversed on SDSS.
+      </p>
       <div className="results">
         {nativeSpecZ.results.map((result) => (
           <div className="tile tile-result" key={result.dataset}>
@@ -138,7 +141,7 @@ const Models = () => (
       </div>
       <div className="card-foot">
         <p className="small dim">
-          Redshift error (MAE) for the 76M model against AION-base. Lower is better.
+          Mean absolute redshift error. NativeSpecZ 76M vs AION-base. Lower is better.
         </p>
         <div className="link-row">
           {nativeSpecZ.models.map((model) => (
@@ -153,16 +156,18 @@ const Models = () => (
         <p className="eyebrow violet">Drug discovery</p>
         <h3 className="display title-md">AutoDock</h3>
         <p className="grow">
-          An autonomous system that hunts for molecules against the KRAS G12C cancer mutation,
-          using GPU-accelerated docking steered by an AI-driven genetic algorithm.
+          I used GPU docking to compare how candidate molecules fit into a protein’s binding site.
         </p>
         <a className="link" href="https://github.com/manmohan659/autodock">GitHub</a>
       </article>
       <article className="card card-small card-dashed stack-sm">
-        <p className="eyebrow violet">Circuit design</p>
-        <h3 className="display title-md">DALL Concept Model</h3>
-        <p className="grow">LLM techniques applied to circuit design optimization problems.</p>
-        <span className="mono small amber status">In progress</span>
+        <p className="eyebrow violet">Model evaluation</p>
+        <h3 className="display title-md">BrowserEval</h3>
+        <p className="grow">I built a benchmark runner and reports to compare language models on accuracy, latency, token use and memory.</p>
+        <div className="link-row">
+          <a className="link" href="https://github.com/Cloud-Code-AI/BrowserEval/pull/10">Runner</a>
+          <a className="link" href="https://github.com/Cloud-Code-AI/BrowserEval/pull/16">Reports</a>
+        </div>
       </article>
     </div>
   </section>
@@ -170,52 +175,20 @@ const Models = () => (
 
 const Work = () => (
   <section id="work" className="section">
-    <h2 className="display section-title">Day job</h2>
+    <h2 className="display section-title">Work</h2>
 
-    <article className="card card-violet stack-lg">
-      <div className="lenny">
-        <div className="lenny-head stack-xs">
-          <p className="mono small">Feb 2026 – now · Lender Toolkit</p>
-          <h3 className="display title-lenny">Lenny, the agent that closes loans</h3>
-          <p className="strong">Full Stack Engineer</p>
-        </div>
-        <div className="lenny-body">
-          <p>
-            A loan officer says &quot;get the Smith file ready to close&quot; and one agent does the
-            rest. It writes a plan on a Deep Agents harness over LangGraph, hands noisy work to
-            subagents for guidelines, documents, income, title and conditions, and leaves
-            fixed-order work to deterministic pipelines.
-          </p>
-          <p>
-            Every tool call passes the same permission check as the person using it. Loans take
-            weeks, so state is checkpointed in Postgres and the agent keeps a notebook per loan.
-            Thumbs-downs, edited drafts and rejected approvals become test cases the next version
-            is scored against.
-          </p>
-        </div>
-      </div>
-      <ol className="steps" aria-label="How a request moves through Lenny">
-        {lennySteps.map((step, index) => (
-          <li key={step}>
-            <span className="mono">{String(index + 1).padStart(2, '0')}</span>
-            {step}
-          </li>
-        ))}
-      </ol>
-    </article>
-
-    <div className="roles">
-      {pastRoles.map((role) => (
-        <div className="role" key={role.period}>
+    <ol className="roles" aria-label="Employment history">
+      {[currentRole, ...pastRoles].map((role) => (
+        <li className="role" key={role.period} aria-current={role === currentRole ? 'true' : undefined}>
           <p className="mono small dim role-period">{role.period}</p>
           <div className="role-title">
             <h3 className="display">{role.title}</h3>
             <p className="dim">{role.place}</p>
           </div>
           <p className="role-summary">{role.summary}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </section>
 );
 
@@ -252,7 +225,7 @@ const Footer = () => (
         <a className="btn btn-outline" href={links.linkedin}>LinkedIn</a>
         <a className="btn btn-outline" href={links.x}>X</a>
       </div>
-      <p className="mono small dim copyright">© 2026 Manmohan Sharma · San Francisco</p>
+      <p className="mono small dim copyright">© {year} Manmohan Sharma · San Diego</p>
     </div>
   </footer>
 );
@@ -260,7 +233,7 @@ const Footer = () => (
 const App = () => (
   <>
     <Header />
-    <main id="top" className="wrap">
+    <main className="wrap">
       <Hero />
       <Models />
       <Work />
