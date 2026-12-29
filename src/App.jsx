@@ -49,19 +49,13 @@ const Hero = () => (
         <a className="btn btn-outline" href="#contact">Get in touch</a>
       </div>
     </div>
-    <figure className="portrait">
+    <figure className="starlight">
       <img
-        src="/images/portrait.jpg"
-        srcSet="/images/profile.webp 480w, /images/portrait.jpg 800w"
-        sizes="(max-width: 760px) calc(100vw - 40px), 420px"
-        width="800"
-        height="800"
-        alt="Manmohan Sharma sitting at a table under purple neon light, wearing a knit beanie"
+        src="/images/galaxy.webp"
+        width="1254"
+        height="1254"
+        alt="A spiral galaxy of violet and amber stardust rising from a laptop."
       />
-      <figcaption className="mono">
-        <span>Lender Toolkit</span>
-        <span>MSCS · USF</span>
-      </figcaption>
     </figure>
   </section>
 );
